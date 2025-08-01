@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidat - Profil Electoral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "float-delayed": "float 6s ease-in-out infinite 2s",
+              "float-delayed-2": "float 6s ease-in-out infinite 4s",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      .tab-skewed {
+        transform: skewX(-15deg);
+        transition: all 0.3s ease;
+      }
+
+      .tab-skewed:hover {
+        transform: skewX(-10deg) translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .tab-skewed.active {
+        transform: skewX(-10deg) translateY(-4px);
+        box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3);
+      }
+
+      .tab-content {
+        transform: skewX(15deg);
+      }
+
+      .ballot-icon {
+        width: 40px;
+        height: 40px;
+        opacity: 0.1;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Header with animated ballot box patterns -->
+    <header
+      class="relative h-80 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 overflow-hidden"
+    >
+      <!-- Animated ballot box icons -->
+      <div class="absolute inset-0">
+        <!-- Ballot box icons scattered across header -->
+        <div class="animate-float absolute top-10 left-10">
+          <svg
+            class="ballot-icon text-white"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"
+            />
+          </svg>
+        </div>
+        <div class="animate-float-delayed absolute top-20 right-20">
+          <svg
+            class="ballot-icon text-white"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"
+            />
+          </svg>
+        </div>
+        <div class="animate-float-delayed-2 absolute bottom-10 left-1/3">
+          <svg
+            class="ballot-icon text-white"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"
+            />
+          </svg>
+        </div>
+        <div class="animate-float absolute top-32 right-1/3">
+          <svg
+            class="ballot-icon text-white"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"
+            />
+          </svg>
+        </div>
+        <div class="animate-float-delayed absolute bottom-20 right-10">
+          <svg
+            class="ballot-icon text-white"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- UNCHK Logo -->
+      <div class="absolute top-6 right-6 z-10">
+        <img
+          src="logo-UNCHK.png"
+          alt="UNCHK Logo"
+          class="h-24 w-auto drop-shadow-lg"
+        />
+      </div>
+
+      <!-- Header content -->
+      <div class="relative z-10 h-full flex items-center justify-center">
+        <div class="text-center text-white">
+          <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">
+            <marquee>Candidat au Poste de SG SATUC Section UN-CHK 2025</marquee>
+          </h1>
+          <p class="text-xl md:text-2xl opacity-90 drop-shadow-md">
+            Pour un avenir meilleur
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content container -->
+    <div class="relative">
+      <!-- Profile section - positioned to overlap header and body -->
+      <div class="absolute left-8 top-[-100px] z-20 w-1/4">
+        <!-- Profile photo with transparent background -->
+        <div class="relative">
+          <div
+            class="w-80 h-80 bg-white/20 backdrop-blur-sm rounded-2xl p-2 shadow-2xl"
+          >
+            <img
+              src="eag-profile.jpg"
+              alt="Photo du candidat"
+              class="w-full h-full object-cover object-top rounded-xl"
+            />
+          </div>
+        </div>
+
+        <!-- Profile information -->
+        <div class="mt-6 w-80 bg-white rounded-lg shadow-lg p-6">
+          <h2 class="text-2xl font-bold text-gray-800 mb-4">Informations</h2>
+          <ul class="space-y-3">
+            <li class="flex items-center space-x-3">
+              <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+              <span class="text-gray-700"><strong>Prénom & Nom:</strong> El hadji Amadou GUEYE</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <div class="w-2 h-2 bg-green-600 rounded-full"></div>
+              <span class="text-gray-700"
+                ><strong>Profession:</strong> Ingénieur en Informatique à la DITSI</span
+              >
+            </li>
+            <li class="flex items-center space-x-3">
+              <div class="w-2 h-2 bg-purple-600 rounded-full"></div>
+              <span class="text-gray-700"
+                ><strong>Expérience syndicale:</strong> 8 ans</span
+              >
+            </li>
+            <!-- <li class="flex items-center space-x-3">
+              <div class="w-2 h-2 bg-orange-600 rounded-full"></div>
+              <span class="text-gray-700"
+                ><strong>Formation:</strong> Master</span
+              >
+            </li> -->
+            <li class="flex items-center space-x-3">
+              <div class="w-2 h-2 bg-red-600 rounded-full"></div>
+              <span class="text-gray-700"
+                ><strong>Profil:</strong> <li>Secrétaire chargé de la revendication syndical</li>
+                <li>Membre de l'intersyndicale des PATS</li>
+                </span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Main content area - 3/4 width, offset for profile -->
+      <div class="ml-[25%] pt-8 px-8 pb-8">
+        <!-- Tab navigation -->
+        <div class="flex space-x-2 mb-8">
+          <button
+            onclick="showTab('experiences')"
+            class="tab-skewed active bg-blue-600 text-white px-6 py-3 font-semibold"
+            id="tab-experiences"
+          >
+            <span class="tab-content">Expériences</span>
+          </button>
+          <button
+            onclick="showTab('formations')"
+            class="tab-skewed bg-gray-200 text-gray-700 px-6 py-3 font-semibold hover:bg-gray-300"
+            id="tab-formations"
+          >
+            <span class="tab-content">Formations</span>
+          </button>
+          <button
+            onclick="showTab('engagement')"
+            class="tab-skewed bg-gray-200 text-gray-700 px-6 py-3 font-semibold hover:bg-gray-300"
+            id="tab-engagement">
+            <span class="tab-content">Engagement Syndical</span>
+          </button>
+          <button
+            onclick="showTab('projets')"
+            class="tab-skewed bg-gray-200 text-gray-700 px-6 py-3 font-semibold hover:bg-gray-300"
+            id="tab-projets">
+            <span class="tab-content">Projets</span>
+          </button>
+        </div>
+
+        <!-- Tab content -->
+        <div class="bg-white rounded-lg shadow-lg p-8 min-h-96">
+          <!-- Experiences tab -->
+          <div id="content-experiences" class="tab-panel">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">
+              Expériences Syndicales
+            </h3>
+            <div class="space-y-6">
+              <ul class="list-disc ml-6 space-y-1">
+                <li>
+                  Séance de médiation avec le Coordonnateur/ Recteur de l'UN-CHK
+                </li>
+                <li>
+                  Réprésentation de SATUC UN-CHK dans les commissions de
+                  revendications dans les congrès
+                </li>
+                <li>
+                  Participation aux assemblées générales ordinaire comme
+                  extraordinaire de SATUC National
+                </li>
+                <li>
+                  Réprésentation de SATUC UN-CHK dans les assemblées générales
+                </li>
+                <li>
+                  Séance de plaidoirie avec le MESRI pour l'augementation du
+                  budjet et la gestion des outils de travails des étudiants
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Formations tab -->
+          <div id="content-formations" class="tab-panel hidden">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">
+              Formations Académiques
+            </h3>
+            <div class="space-y-6">
+                <ul class="list-disc ml-6 space-y-1">
+                    <li>Formation sur le nouveau decret 2022-1158 fixant les règles d'organisation et de fonctionnement de l'UVS</li>
+                    <li>Connaissance des textes et principes directeurs de l'action syndicale</li>
+                    <li>Techniques de revendication et de négociation syndicale</li>
+                </ul>
+            </div>
+          </div>
+
+          <!-- Engagement tab -->
+          <div id="content-engagement" class="tab-panel hidden">
+            <h2 class="text-xl font-bold mb-2 zoom">Engagement syndical</h2>
+            <p class="mb-2">
+              Membre fondateur du SATUC depuis 10 ans, initialement Chargé des
+              revendications. Candidat au poste de Secrétaire Général.
+            </p>
+
+            <h3 class="font-semibold mt-4">Acquis syndicaux majeurs</h3>
+            <div class="space-y-6">
+              <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>
+                  Prime de corps pour les administrateurs des ressources
+                  éducatives
+                </li>
+                <li>Prime d’archives (50% du salaire indiciaire)</li>
+                <li>Dotation en matériel de travail pour les PATS</li>
+                <li>Prime de risque pour les agents de sécurité</li>
+                <li>Prime de prudence pour les chauffeurs</li>
+                <li>Prime technico-pédagogique à la DFIP</li>
+                <li>Prime de technicité pour les paysagistes</li>
+                <li>Non-imposition des indemnités spécifiques</li>
+                <li>Réunions des commissions d’avancement (2017, 2019)</li>
+                <li>Harmonisation des indices informaticiens</li>
+                <li>Restauration subventionnée à 50%</li>
+                <li>Recrutements pour limiter les cumuls</li>
+                <li>Application de la convention SYNPICS</li>
+                <li>Exonération partielle des frais de formation</li>
+                <li>Véhicules pour les services</li>
+                <li>Matériels de sécurité, mobiliers de bureaux</li>
+                <li>Soutien médical pendant la COVID-19</li>
+                <li>Prêts sociaux, aides à la retraite, événements sociaux</li>
+                <li>Formations syndicales et ateliers de négociation</li>
+              </ul>
+              <div class="bg-blue-50 p-6 rounded-lg">
+                <h4 class="text-lg font-semibold text-blue-800 mb-3">
+                  Mes Engagements
+                </h4>
+                <ul class="space-y-2 text-blue-700">
+                  <li>• Amélioration des conditions de travail</li>
+                  <li>• Formation continue des employés</li>
+                  <li>• Égalité des chances et diversité</li>
+                  <li>• Innovation et développement durable</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projets tab -->
+         <!--  <div id="content-projets" class="tab-panel hidden">
+            <h2 class="text-xl font-bold mb-2 zoom">Projets</h2>
+            <p class="mb-2">
+              Membre fondateur du SATUC depuis 10 ans, initialement Chargé des
+              revendications. Candidat au poste de Secrétaire Général.
+            </p> -->
+
+            <!-- <h3 class="font-semibold mt-4">Acquis syndicaux majeurs</h3> -->
+            <h2 class="text-xl font-bold mb-2 zoom">Projets</h2>
+            <div class="space-y-6">
+              <ul class="list-disc ml-6 space-y-1 text-sm">
+                <li>Généralisation de l’indemnité de logement pour tous</li>
+                <li>Revalorisation de la retraite (âge + pension)</li>
+                <li>
+                  Mise en place d’une plateforme syndicale interactive (infos,
+                  doléances, etc.)
+                </li>
+                <li>
+                  Accompagnement acquisition des projets immobiliers (un membre
+                  un terrain et un membre une villa)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(tabName) {
+        // Hide all tab panels
+        const panels = document.querySelectorAll(".tab-panel");
+        panels.forEach((panel) => panel.classList.add("hidden"));
+
+        // Remove active class from all tabs
+        const tabs = document.querySelectorAll('[id^="tab-"]');
+        tabs.forEach((tab) => {
+          tab.classList.remove("active", "bg-blue-600", "text-white");
+          tab.classList.add("bg-gray-200", "text-gray-700");
+        });
+
+        // Show selected tab panel
+        document
+          .getElementById(`content-${tabName}`)
+          .classList.remove("hidden");
+
+        // Add active class to selected tab
+        const activeTab = document.getElementById(`tab-${tabName}`);
+        activeTab.classList.add("active", "bg-blue-600", "text-white");
+        activeTab.classList.remove("bg-gray-200", "text-gray-700");
+      }
+    </script>
+  </body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biographie - El hadji Amadou GUEYE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .zoom:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-[Inter] p-6">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Nom avec photos encadrantes -->
+    <div class="flex items-center justify-center mb-6 gap-4">
+      <img src="logo-UNCHK.png" alt="logo-UNCHK.png" class="w-20 h-20 rounded-full object-cover shadow-md zoom">
+      <h1 class="text-4xl font-bold text-center zoom">El hadji Amadou GUEYE</h1>
+      <img src="IMG_2478.HEIC" alt="Photo droite" class="w-20 h-20 rounded-full object-cover shadow-md zoom">
+    </div>
+
+    <div class="mb-8 text-center">
+      <p class="text-lg">Secrétaire chargé de la revendication syndical</p>
+      <p class="text-lg">Membre de l'intersyndicale des PATS</p>
+      <p>SATUC - Section UNCHK</p>
+    </div>
+
+    <div class="mb-10">
+      <div class="flex border-b border-gray-300 mb-4">
+        <button class="tab p-2 px-4 font-semibold text-gray-600 hover:text-blue-600" onclick="showTab('experience')">Expériences</button>
+        <button class="tab p-2 px-4 font-semibold text-gray-600 hover:text-blue-600" onclick="showTab('formation')">Formations</button>
+        <button class="tab p-2 px-4 font-semibold text-gray-600 hover:text-blue-600" onclick="showTab('syndicat')">Engagement Syndical</button>
+         <button class="tab p-2 px-4 font-semibold text-gray-600 hover:text-blue-600" onclick="showTab('competences')">Projets</button>
+      </div>
+
+      <div id="experience" class="tab-content">
+        <h2 class="text-xl font-bold mb-2 zoom">Expériences Syndicales</h2>
+        <ul class="list-disc ml-6 space-y-1">
+          <li>Séance de médiation avec le Coordonnateur/ Recteur de l'UN-CHK</li>
+          <li>Réprésentation de SATUC UN-CHK dans les commissions de revendications dans les congrès</li>
+          <li>Participation aux assemblées générales ordinaire comme extraordinaire de SATUC National</li>
+          <li>Réprésentation de SATUC UN-CHK dans les assemblées générales</li>
+          <li>Séance de plaidoirie avec le MESRI pour l'augementation du budjet et la gestion des outils de travails des étudiants</li>
+        </ul>
+      </div>
+
+      <div id="formation" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-2 zoom">Formations syndicales</h2>
+        <ul class="list-disc ml-6 space-y-1">
+          <li>Formation sur le nouveau decret 2022-1158 fixant les règles d'organisation et de fonctionnement de l'UVS</li>
+          <li>Connaissance des textes et principes directeurs de l'action syndicale</li>
+          <li>Techniques de revendication et de négociation syndicale</li>
+        </ul>
+      </div>
+
+    <div id="competences" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-2 zoom">Projets</h2>
+        <ul class="list-disc ml-6 space-y-1 text-sm">
+          <li>Généralisation de l’indemnité de logement pour tous</li>
+          <li>Revalorisation de la retraite (âge + pension)</li>
+          <li>Mise en place d’une plateforme syndicale interactive (infos, doléances, etc.)</li>
+           <li>Accompagnement acquisition des projets immobiliers (un membre un terrain et un membre une villa)</li>
+        </ul>
+        </ul>
+      </div>
+
+      <div id="syndicat" class="tab-content hidden">
+        <h2 class="text-xl font-bold mb-2 zoom">Engagement syndical</h2>
+        <p class="mb-2">Membre fondateur du SATUC depuis 10 ans, initialement Chargé des revendications. Candidat au poste de Secrétaire Général.</p>
+
+        <h3 class="font-semibold mt-4">Acquis syndicaux majeurs</h3>
+        <ul class="list-disc ml-6 space-y-1 text-sm">
+          <li>Prime de corps pour les administrateurs des ressources éducatives</li>
+          <li>Prime d’archives (50% du salaire indiciaire)</li>
+          <li>Dotation en matériel de travail pour les PATS</li>
+          <li>Prime de risque pour les agents de sécurité</li>
+          <li>Prime de prudence pour les chauffeurs</li>
+          <li>Prime technico-pédagogique à la DFIP</li>
+          <li>Prime de technicité pour les paysagistes</li>
+          <li>Non-imposition des indemnités spécifiques</li>
+          <li>Réunions des commissions d’avancement (2017, 2019)</li>
+          <li>Harmonisation des indices informaticiens</li>
+          <li>Restauration subventionnée à 50%</li>
+          <li>Recrutements pour limiter les cumuls</li>
+          <li>Application de la convention SYNPICS</li>
+          <li>Exonération partielle des frais de formation</li>
+          <li>Véhicules pour les services</li>
+          <li>Matériels de sécurité, mobiliers de bureaux</li>
+          <li>Soutien médical pendant la COVID-19</li>
+          <li>Prêts sociaux, aides à la retraite, événements sociaux</li>
+          <li>Formations syndicales et ateliers de négociation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const contents = document.querySelectorAll(".tab-content");
+    function showTab(id) {
+      contents.forEach(c => c.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      tabs.forEach(t => t.classList.remove("text-blue-600"));
+      event.target.classList.add("text-blue-600");
+    }
+    document.addEventListener("DOMContentLoaded", () => showTab('experience'));
+  </script>
+</body>
+</html>
